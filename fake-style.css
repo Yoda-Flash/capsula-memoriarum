@@ -1,0 +1,229 @@
+body {
+    margin: 0;
+    background: #240010;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    align-items: center;
+    overflow: hidden;
+}
+
+.desk {
+    position: relative;
+    background: #eeeeee;
+    z-index: 1;
+}
+
+.stage {
+    position: relative;
+    /*width: 700px;*/
+    /*height: 700px;*/
+}
+
+.stage.open-website {
+    transform: translateY(100px);
+    transition: transform 0.6s 0.4s;
+}
+
+.drawer {
+    position: absolute;
+    box-sizing: border-box;
+    width: 300px;
+    height: 150px;
+    border: 3px solid green;
+    background: #cccccc;
+    z-index: 0;
+}
+
+.stage,
+.drawer {
+    transition: transform 0.6s;
+}
+
+.magnifying-glass {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 100px;
+    height: 100px;
+    background-color: rgba(173, 216, 230, 0.35);
+    border-radius: 50%;
+    border: 10px solid rgb(92, 82, 82);
+    box-sizing: border-box;
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.8);
+    z-index: 10;
+}
+
+.magnifying-glass::after {
+    content: "";
+    position: absolute;
+    top: 70px;
+    left: 69px;
+    width: 12px;
+    height: 55px;
+    background: rgb(77, 39, 4);
+    border-radius: 6px;
+    transform: rotate(-45deg);
+    transform-origin: top center;
+}
+
+.object {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background-image: url("coffee.png");
+    background-size: 25px;
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: background-size 0.3s;
+}
+
+.object.big {
+    background-size: 80px;
+}
+
+#website {
+    top: 40px;
+    left: 50px;
+}
+
+#website-drawer {
+    top: 8px;
+    left: 50%;
+    width: 460px;
+    height: 180px;
+    margin-left: -230px;
+}
+
+.stage.open-website #website-drawer {
+    transform: translateY(-100%);
+    transition: transform 0.6s 0.4s;
+}
+
+#drawing {
+    top: 250px;
+    left: 30px;
+}
+
+#map {
+    top: 160px;
+    left: 160px;
+}
+
+#list {
+    top: 60px;
+    left: 250px;
+}
+
+#song {
+    top: 220px;
+    left: 200px;
+}
+
+.desk {
+    position: relative;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    padding: 26px; /* Thick dark mahogany outer rim */
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+
+    /* Glossy dark espresso-mahogany outer frame */
+    background:
+            radial-gradient(circle at 30% 25%, rgba(255, 225, 200, 0.22) 0%, transparent 45%),
+            radial-gradient(circle at 50% 50%, #36120b 65%, #1c0704 100%);
+
+    /* Beveled outer rim & deep floor drop shadow */
+    box-shadow:
+            inset 0 3px 6px rgba(255, 210, 180, 0.3),
+            inset 0 -6px 12px rgba(10, 2, 1, 0.9),
+            0 24px 40px -10px rgba(0, 0, 0, 0.75);
+    border: 2px solid #170503;
+}
+
+/* Subtle inner beading ring around the burl panels */
+.desk::after {
+    content: "";
+    position: absolute;
+    inset: 22px;
+    border-radius: 50%;
+    border: 2px solid #140402;
+    box-shadow: 0 0 0 1px rgba(160, 82, 45, 0.35);
+    pointer-events: none;
+}
+
+/* Shared styling for the two half-moon burl wood inlays */
+.burl-panel {
+    position: relative;
+    width: calc(50% - 7px);
+    height: 100%;
+    overflow: hidden;
+
+    /* Warm reddish-amber burl wood base */
+    background:
+            radial-gradient(circle at 40% 35%, #8f4324 0%, #632813 55%, #3d1509 100%);
+
+    /* Recessed joinery seam */
+    box-shadow:
+            inset 0 0 12px rgba(20, 5, 2, 0.85),
+            0 0 0 1.5px #140402;
+}
+
+/* Burl wood organic knots & swirls */
+.burl-panel::before {
+    content: "";
+    position: absolute;
+    inset: -20px;
+    background:
+            repeating-radial-gradient(
+                    circle at 35% 45%,
+                    rgba(35, 10, 4, 0.35) 0px,
+                    transparent 6px,
+                    rgba(165, 85, 42, 0.25) 12px,
+                    transparent 18px
+            ),
+            repeating-radial-gradient(
+                    circle at 70% 65%,
+                    rgba(28, 7, 2, 0.4) 0px,
+                    transparent 8px,
+                    rgba(145, 68, 30, 0.22) 15px,
+                    transparent 22px
+            );
+    filter: url(#burl-wood-swirl);
+    opacity: 0.9;
+}
+
+/* Glossy hand-rubbed lacquer reflection across the burl */
+.burl-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+            135deg,
+            rgba(255, 235, 215, 0.22) 0%,
+            rgba(255, 235, 215, 0.04) 45%,
+            transparent 60%
+    );
+    pointer-events: none;
+}
+
+/* Left & Right Semi-Circle Clipping */
+.left-panel {
+    border-radius: 200px 0 0 200px;
+}
+
+.right-panel {
+    border-radius: 0 200px 200px 0;
+}
+
+/* Center Dark Mahogany Dividing Bar */
+.center-divider {
+    width: 14px;
+    height: 100%;
+    background: linear-gradient(90deg, #1f0804 0%, #47180e 50%, #1a0603 100%);
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.9);
+    z-index: 2;
+}
