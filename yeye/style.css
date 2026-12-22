@@ -1,0 +1,443 @@
+:root {
+    --u: 0.28vmin;
+}
+
+body {
+    margin: 0;
+    background: #240010;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
+    font-family: Georgia, serif;
+}
+
+.stage {
+    position: relative;
+    width: calc(155 * var(--u));
+    height: calc(155 * var(--u));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* =========================================
+   DRAWERS
+   ========================================= */
+.drawer {
+    position: absolute;
+    z-index: 1;
+    box-sizing: border-box;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+
+    background: linear-gradient(180deg, #38130a 0%, #240b05 85%, #140402 100%);
+    border: calc(1 * var(--u)) solid #140402;
+    box-shadow:
+            inset 0 0 calc(9 * var(--u)) rgba(0, 0, 0, 0.9),
+            inset 0 0 0 calc(0.5 * var(--u)) rgba(160, 82, 45, 0.3),
+            0 calc(5 * var(--u)) calc(11 * var(--u)) rgba(0, 0, 0, 0.8);
+}
+
+.drawer-content {
+    position: absolute;
+    color: #f3dcc4;
+    text-align: center;
+    text-shadow: 0 calc(0.5 * var(--u)) calc(1.5 * var(--u)) rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.drawer-title {
+    margin: 0 0 calc(3 * var(--u)) 0;
+    font-style: italic;
+    font-size: calc(6.2 * var(--u));
+    color: #e6b980;
+}
+
+/* 1. TOP CABINET (#website-drawer — Polaroids) */
+#website-drawer {
+    top: calc(26 * var(--u));
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(96 * var(--u));
+    height: calc(112 * var(--u));
+    border-radius: calc(48 * var(--u)) calc(48 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u));
+}
+#website-drawer .drawer-content {
+    top: calc(10 * var(--u));
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(84 * var(--u));
+}
+#website-drawer.is-open {
+    transform: translate(-50%, calc(-104 * var(--u)));
+    z-index: 5;
+}
+
+/* 2. RIGHT CABINET (#list-drawer — 6 Things) */
+#list-drawer {
+    right: calc(26 * var(--u));
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(114 * var(--u));
+    height: calc(96 * var(--u));
+    border-radius: calc(4 * var(--u)) calc(48 * var(--u)) calc(48 * var(--u)) calc(4 * var(--u));
+}
+#list-drawer .drawer-content {
+    right: calc(8 * var(--u));
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(80 * var(--u));
+}
+#list-drawer ul {
+    margin: 0;
+    padding-left: calc(7 * var(--u));
+    text-align: left;
+    font-size: calc(5.6 * var(--u));
+    line-height: 1.35;
+}
+#list-drawer.is-open {
+    transform: translate(calc(112 * var(--u)), -50%);
+    z-index: 5;
+}
+
+/* 3. BOTTOM CABINET (#song-drawer — Spotify) */
+#song-drawer {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(114 * var(--u));
+    height: calc(114 * var(--u));
+    /* Native semicircle front (57u = half of 114u) + straight sides + tapered/rounded back */
+    border-radius: calc(36 * var(--u)) calc(36 * var(--u)) calc(57 * var(--u)) calc(57 * var(--u));
+}
+#song-drawer .drawer-content {
+    bottom: calc(14 * var(--u));
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100 * var(--u));
+}
+#song-drawer iframe {
+    width: calc(96 * var(--u));
+    height: calc(40 * var(--u));
+    border: 0;
+    border-radius: calc(5 * var(--u));
+}
+#song-drawer.is-open {
+    transform: translate(-50%, calc(-50% + 86 * var(--u)));
+    z-index: 5;
+}
+
+/* 4. LEFT CABINET (#map-drawer — Google Map) */
+#map-drawer {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(120 * var(--u)); /* Slightly deeper so back wall stays hidden when pulled further */
+    height: calc(114 * var(--u));
+    border-radius: calc(57 * var(--u)) calc(36 * var(--u)) calc(36 * var(--u)) calc(57 * var(--u));
+}
+#map-drawer .drawer-content {
+    left: calc(10 * var(--u));
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(82 * var(--u));
+}
+#map-drawer iframe {
+    width: calc(78 * var(--u));
+    height: calc(54 * var(--u));
+    border: 0;
+    border-radius: calc(4 * var(--u));
+}
+#map-drawer.is-open {
+    /* Pulled out 8u further (-98u instead of -90u) */
+    transform: translate(calc(-50% - 98 * var(--u)), -50%);
+    z-index: 5;
+}
+
+/* =========================================
+   ANTIQUE BRASS DRAWER HANDLES (POKING OUT)
+   ========================================= */
+.handle {
+    position: absolute;
+    display: block;
+    background: linear-gradient(180deg, #e5c158 0%, #b88a28 50%, #7a5610 100%);
+    border: calc(0.8 * var(--u)) solid #2b1803;
+    box-sizing: border-box;
+    box-shadow:
+            0 calc(1.5 * var(--u)) calc(2.5 * var(--u)) rgba(0, 0, 0, 0.8),
+            inset 0 calc(0.5 * var(--u)) calc(0.5 * var(--u)) rgba(255, 248, 220, 0.8);
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    z-index: 2;
+    transition:
+            filter 0.2s,
+            height 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+            width 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+            top 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+            bottom 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+            left 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+            right 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.handle:hover {
+    filter: brightness(1.15);
+}
+
+/* 1. TOP HANDLE (Closed vs. Open) */
+#website-drawer .handle {
+    top: calc(-33 * var(--u));
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(21 * var(--u));
+    height: calc(33 * var(--u));
+    border-radius: calc(3.5 * var(--u)) calc(3.5 * var(--u)) 0 0;
+}
+#website-drawer.is-open .handle {
+    top: calc(-7 * var(--u));
+    height: calc(7 * var(--u));
+}
+
+/* 2. RIGHT HANDLE (Closed vs. Open) */
+#list-drawer .handle {
+    right: calc(-33 * var(--u));
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(33 * var(--u));
+    height: calc(21 * var(--u));
+    border-radius: 0 calc(3.5 * var(--u)) calc(3.5 * var(--u)) 0;
+    background: linear-gradient(90deg, #7a5610 0%, #b88a28 50%, #e5c158 100%);
+}
+#list-drawer.is-open .handle {
+    right: calc(-7 * var(--u));
+    width: calc(7 * var(--u));
+}
+
+/* 3. BOTTOM HANDLE (Closed vs. Open) */
+#song-drawer .handle {
+    bottom: calc(-28 * var(--u));
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(21 * var(--u));
+    height: calc(28 * var(--u));
+    border-radius: 0 0 calc(3.5 * var(--u)) calc(3.5 * var(--u));
+}
+#song-drawer.is-open .handle {
+    bottom: calc(-7 * var(--u));
+    height: calc(7 * var(--u));
+}
+
+/* 4. LEFT HANDLE (Closed vs. Open) */
+#map-drawer .handle {
+    left: calc(-25 * var(--u));
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(25 * var(--u));
+    height: calc(21 * var(--u));
+    border-radius: calc(3.5 * var(--u)) 0 0 calc(3.5 * var(--u));
+    background: linear-gradient(90deg, #e5c158 0%, #b88a28 50%, #7a5610 100%);
+}
+#map-drawer.is-open .handle {
+    left: calc(-7 * var(--u));
+    width: calc(7 * var(--u));
+}
+
+/* =========================================
+   POLAROID STACK & FLIP ANIMATION
+   ========================================= */
+.polaroid-stack {
+    position: relative;
+    /* Sized to give the stack a centered anchor point inside the drawer */
+    width: calc(64 * var(--u));
+    height: calc(64 * var(--u));
+    margin: calc(2 * var(--u)) auto 0;
+    cursor: pointer;
+    perspective: calc(300 * var(--u));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.polaroid {
+    position: absolute;
+    /* Shrink-wraps tightly around the image's natural width and height */
+    width: max-content;
+    height: auto;
+    max-width: calc(74 * var(--u));
+    background: #fdfbf7;
+    padding: calc(3 * var(--u));
+    box-sizing: border-box;
+    border-radius: calc(1 * var(--u));
+    box-shadow: 0 calc(2 * var(--u)) calc(5 * var(--u)) rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+    transition:
+            transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.4s ease;
+}
+
+.polaroid img {
+    display: block;
+    /* Preserves the photo's original proportions without cropping */
+    width: auto;
+    height: auto;
+    max-width: calc(68 * var(--u));
+    max-height: calc(46 * var(--u));
+    object-fit: contain;
+    background: #d8cfc2;
+    border: calc(0.5 * var(--u)) solid rgba(0, 0, 0, 0.1);
+    pointer-events: none;
+}
+
+.polaroid span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+    height: calc(11 * var(--u));
+    margin-top: calc(1.5 * var(--u));
+    font-family: 'Brush Script MT', 'Comic Sans MS', cursive, sans-serif;
+    font-size: calc(5 * var(--u));
+    line-height: 1.1;
+    color: #2b211a;
+    text-shadow: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.polaroid:nth-child(1) {
+    z-index: 4;
+    transform: rotate(-3deg) translate(0, 0);
+}
+
+.polaroid:nth-child(2) {
+    z-index: 3;
+    transform: rotate(4deg) translate(calc(1.5 * var(--u)), calc(1 * var(--u)));
+}
+
+.polaroid:nth-child(3) {
+    z-index: 2;
+    transform: rotate(-6deg) translate(calc(-1.5 * var(--u)), calc(1.5 * var(--u)));
+}
+
+.polaroid:nth-child(n+4) {
+    z-index: 1;
+    transform: rotate(2deg) translate(calc(0.5 * var(--u)), calc(2 * var(--u)));
+}
+
+.polaroid-stack:hover .polaroid:nth-child(1):not(.flipping) {
+    transform: rotate(-1deg) translateY(calc(-2 * var(--u))) scale(1.03);
+}
+
+.polaroid.flipping {
+    transform: translateX(calc(38 * var(--u))) translateY(calc(-6 * var(--u))) rotate(18deg) rotateY(-160deg) scale(0.95);
+    opacity: 0;
+    z-index: 10;
+}
+
+/* =========================================
+   MAIN DESK SURFACE
+   ========================================= */
+.desk {
+    position: relative;
+    width: calc(155 * var(--u));
+    height: calc(155 * var(--u));
+    border-radius: 50%;
+    padding: calc(11 * var(--u));
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    z-index: 10;
+    pointer-events: none;
+
+    background:
+            radial-gradient(circle at 30% 25%, rgba(255, 225, 200, 0.22) 0%, transparent 45%),
+            radial-gradient(circle at 50% 50%, #36120b 65%, #1c0704 100%);
+
+    box-shadow:
+            inset 0 calc(1.5 * var(--u)) calc(3 * var(--u)) rgba(255, 210, 180, 0.3),
+            inset 0 calc(-3 * var(--u)) calc(6 * var(--u)) rgba(10, 2, 1, 0.9),
+            0 calc(10 * var(--u)) calc(18 * var(--u)) calc(-4 * var(--u)) rgba(0, 0, 0, 0.85);
+    border: calc(1 * var(--u)) solid #170503;
+}
+
+.desk::after {
+    content: "";
+    position: absolute;
+    inset: calc(9 * var(--u));
+    border-radius: 50%;
+    border: calc(1 * var(--u)) solid #140402;
+    box-shadow: 0 0 0 calc(0.5 * var(--u)) rgba(160, 82, 45, 0.35);
+    pointer-events: none;
+}
+
+.burl-panel {
+    position: relative;
+    width: calc(50% - (3 * var(--u)));
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 40% 35%, #8f4324 0%, #632813 55%, #3d1509 100%);
+    box-shadow:
+            inset 0 0 calc(5 * var(--u)) rgba(20, 5, 2, 0.85),
+            0 0 0 calc(0.75 * var(--u)) #140402;
+}
+
+.burl-panel::before {
+    content: "";
+    position: absolute;
+    inset: calc(-8 * var(--u));
+    background:
+            repeating-radial-gradient(
+                    circle at 35% 45%,
+                    rgba(35, 10, 4, 0.35) 0,
+                    transparent calc(2.5 * var(--u)),
+                    rgba(165, 85, 42, 0.25) calc(5 * var(--u)),
+                    transparent calc(7.5 * var(--u))
+            ),
+            repeating-radial-gradient(
+                    circle at 70% 65%,
+                    rgba(28, 7, 2, 0.4) 0,
+                    transparent calc(3.5 * var(--u)),
+                    rgba(145, 68, 30, 0.22) calc(6.5 * var(--u)),
+                    transparent calc(9.5 * var(--u))
+            );
+    opacity: 0.9;
+}
+
+.burl-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+            135deg,
+            rgba(255, 235, 215, 0.22) 0%,
+            rgba(255, 235, 215, 0.04) 45%,
+            transparent 60%
+    );
+}
+
+.left-panel {
+    border-radius: calc(80 * var(--u)) 0 0 calc(80 * var(--u));
+}
+
+.right-panel {
+    border-radius: 0 calc(80 * var(--u)) calc(80 * var(--u)) 0;
+}
+
+.center-divider {
+    width: calc(6 * var(--u));
+    height: 100%;
+    background: linear-gradient(90deg, #1f0804 0%, #47180e 50%, #1a0603 100%);
+    box-shadow: 0 0 calc(2 * var(--u)) rgba(0, 0, 0, 0.9);
+    z-index: 2;
+}
